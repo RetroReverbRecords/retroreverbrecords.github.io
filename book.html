@@ -120,13 +120,19 @@
                   <label><input type="checkbox" id="bc-also-stream" name="also_streaming"> Also release on streaming (no extra fee)</label>
                   <label><input type="checkbox" id="bc-party" name="listening_party" value="yes"> Host a Bandcamp listening party on release day (free): fans listen together and chat with you, and it goes in the RRR weekly bulletin</label>
                 </div>
+                <fieldset class="aidecl"><legend class="label">How should it go on Bandcamp? · required</legend>
+                  <label><input type="radio" name="bandcamp_option" value="password" required> <span><b>1. Password link (recommended):</b> on your page and ours, Bandcamp Pro, RRR VIP, full promotion</span></label>
+                  <label><input type="radio" name="bandcamp_option" value="invite"> <span><b>2. Bandcamp invite:</b> on your page and ours, RRR VIP, limited stats and promotion, Bandcamp Pro not confirmed</span></label>
+                  <label><input type="radio" name="bandcamp_option" value="rrr-page"> <span><b>3. RRR page only:</b> on the RRR page only, no Bandcamp Pro or RRR VIP</span></label>
+                  <a class="small" href="series.html#linking" target="_blank">Compare the options</a>
+                </fieldset>
                 <fieldset class="aidecl uploadby"><legend class="label">Who uploads it to Bandcamp? · required</legend>
                   <label><input type="radio" name="upload_by" value="artist" required> I'll upload it myself (see the steps)</label>
                   <label><input type="radio" name="upload_by" value="rrr"> Please upload it for me (see what we need)</label>
                 </fieldset>
                 <details class="needs" data-upload="artist"><summary>Uploading it yourself: the steps</summary>
                   <ol class="safe">
-                    <li>Make sure your Bandcamp is <a href="series.html#linking">linked to the RRR label</a>.</li>
+                    <li>Make sure your Bandcamp is <a href="series.html#linking">linked to the RRR label</a> (options 1 and 2). Chose RRR page only? Then let us upload it for you.</li>
                     <li>On your Bandcamp page: <b>+ add → album</b> (or track). Upload lossless audio (WAV, AIFF or FLAC) and artwork at least 1400 × 1400 px.</li>
                     <li>Set it up as a <b>pre-order with your booked release date</b>, so it goes live on the right day by itself. Don't publish it early as a normal release.</li>
                     <li>In the album's <b>credits</b>, paste exactly: <code>Released by RetroReverbRecords · ℗ &amp; © <span data-year>2026</span> <span data-artistname>your artist name</span></code> <span class="small">(you keep the copyright: the © line names you, the release line names RRR)</span></li>

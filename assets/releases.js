@@ -10,6 +10,7 @@ window.RRR_RELEASES = {
     { title: "Ya Leil: The Machine Remembers", artist: "Cybertronix", date: "2026-10-23", format: "Single", where: "Bandcamp + streaming", url: "https://cybertronix.bandcamp.com/album/la-leil-the-machine-remembers", image: "assets/release-ya-leil-600.jpg" },
     { title: "Retro Reverb Retribution Vol. 3: Halloween", artist: "Various artists", date: "2026-10-30", format: "Compilation", where: "Bandcamp", url: "" },
     { title: "Hallucinations", artist: "Ettore Bandel", date: "2026-11-27", format: "Album", where: "Bandcamp + streaming", url: "https://ettorebandel.bandcamp.com/album/hallucinations", image: "assets/release-hallucinations-600.jpg" },
+    { title: "El Cuerpo Me Olvidó / Sol de Invierno", artist: "LLUVA", date: "2026-12-11", format: "Double single", url: "", image: "assets/release-el-cuerpo-me-olvido-600.jpg" },
     { title: "Retro Feelings", artist: "Cyber Monday", date: "2026-12-18", format: "Album", where: "Bandcamp", url: "", image: "assets/release-retro-feelings-600.jpg" },
   ],
   latest: [

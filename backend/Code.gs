@@ -1142,6 +1142,18 @@ function notice_(type, memberId, text, actionText, actionUrl) {
   if (type === 'joined' && rows_('Notices').some(n => n.type === 'joined' && n.member_id === memberId)) return;
   append_('Notices', { created: new Date(), type: type, member_id: memberId || '', name: '', text: String(text).slice(0, 200), action_text: actionText || '', action_url: actionUrl || '', public: 'yes' });
   try { discordNotice_(type, memberId, text, actionText, actionUrl); } catch (e) { log_('discord post failed', String(e)); }
+  if (/^(joined|provider|promoter)$/.test(type)) { try { welcomeEmailToEden_(text, actionUrl); } catch (e) { log_('eden welcome email failed', String(e)); } }
+}
+// Owner request (29 Nov 2026): every time someone joins (member, service provider or promoter),
+// email Eden Future so they can reach out, welcome them and mention them on Discord.
+const EDEN_MEMBER_ID = 'RRR-P9K6M';
+function welcomeEmailToEden_(text, actionUrl) {
+  const eden = findRow_('Members', 'member_id', EDEN_MEMBER_ID);
+  if (!eden || !eden.email) return;
+  const link = actionUrl ? (/^https?:/.test(actionUrl) ? actionUrl : SETTINGS.siteUrl + actionUrl) : SETTINGS.siteUrl + 'news.html#notices';
+  MailApp.sendEmail({ to: eden.email, name: 'Retro Reverb Records', subject: '💜 Someone new joined RRR: ' + String(text).slice(0, 80),
+    body: 'Hi Eden,\n\nCole wanted you to know that someone new has just joined:\n\n' + text + '\n\n' + link +
+      '\n\nCould you reach out and make them feel welcome, and give them a mention in Discord?\n\nA big heart and thank you from all of us for everything you do 💜\n\nRetro Reverb Records\nWelcome to the family' });
 }
 // New promoters (RRR Submit curators) and Services providers go on the Notice Board once approved (owner request 17 Oct 2026)
 function announceListings_() {

@@ -2922,8 +2922,10 @@ function testDiscord() {
   const ok = discordSend_({ content: '👋 Retro Reverb Records is connected. New members and Notice Board news will appear here.' });
   Logger.log(ok ? 'Posted ✓ – check Discord' : 'Not posted – check the DISCORD_WEBHOOK script property');
 }
-function discordSend_(payload) {
-  const hook = PropertiesService.getScriptProperties().getProperty('DISCORD_WEBHOOK');
+function discordSend_(payload, which) {
+  // which = 'news': use the announcements channel if DISCORD_NEWS_WEBHOOK is set (owner request 2 Dec 2026), else #general
+  const props = PropertiesService.getScriptProperties();
+  const hook = (which === 'news' && props.getProperty('DISCORD_NEWS_WEBHOOK')) || props.getProperty('DISCORD_WEBHOOK');
   if (!hook) return false;
   const res = UrlFetchApp.fetch(hook, { method: 'post', contentType: 'application/json', payload: JSON.stringify(Object.assign({ username: 'Retro Reverb Records', allowed_mentions: { parse: [] } }, payload)), muteHttpExceptions: true });
   return res.getResponseCode() < 300;
@@ -2942,5 +2944,5 @@ function discordNotice_(type, memberId, text, actionText, actionUrl) {
     discordSend_({ embeds: [embed] });
     return;
   }
-  discordSend_({ content: String(text).slice(0, 300) + (link ? '\n' + (actionText ? actionText + ': ' : '') + link : '') });
+  discordSend_({ content: String(text).slice(0, 300) + (link ? '\n' + (actionText ? actionText + ': ' : '') + link : '') }, 'news');
 }

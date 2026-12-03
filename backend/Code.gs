@@ -967,15 +967,33 @@ function paymentAlert_(p, memberId) {
   for (let i = 1; i <= Number(p.num_cart_items || 0); i++) items.push((p['item_name' + i] || 'item') + (p['quantity' + i] && p['quantity' + i] !== '1' ? ' ×' + p['quantity' + i] : '') + (p['mc_gross_' + i] ? ' (' + p['mc_gross_' + i] + ' ' + cur + ')' : ''));
   const bandcamp = /bandcamp/i.test(String(p.payer_email) + ' ' + String(p.payer_business_name));
   const st = String(p.payment_status || '');
-  let kind = { subscr_signup: 'New membership', subscr_payment: 'Membership payment', subscr_cancel: 'Membership cancelled', subscr_eot: 'Membership ended', subscr_failed: 'Membership payment FAILED' }[t];
+  // Name the product, so an alert never just says "Membership ended": e.g. "Stats Pro add-on ended" or "Artist membership ended"
+  const allItems = items.join(' ') + ' ' + String(p.item_name || '');
+  const statsPro = /stats pro add-on/i.test(allItems);
+  const product = statsPro ? 'Stats Pro add-on' : (/artist/i.test(allItems) ? 'Artist membership' : /fan/i.test(allItems) ? 'Fan membership' : 'Membership');
+  let kind = { subscr_signup: 'New ' + product, subscr_payment: product + ' payment', subscr_cancel: product + ' cancelled', subscr_eot: product + ' ended', subscr_failed: product + ' payment FAILED' }[t];
+  if (kind && product === 'Membership') kind = kind.replace(/^New Membership/, 'New membership');
   if (!kind) kind = bandcamp ? 'Bandcamp sale (your share)' : (t === 'cart' ? 'Shop order' : t === 'web_accept' ? 'Website payment' : t === 'send_money' ? 'Money received' : 'PayPal ' + t);
-  const bad = /refunded|reversed|denied|failed/i.test(st) || /failed|cancel|eot/.test(t);
+  const moneyBack = /refunded|reversed|denied/i.test(st);
+  const bad = moneyBack || /failed/i.test(st) || /failed|cancel|eot/.test(t);
+  // What to do, in plain words, for each case
+  let todo = '';
+  if (moneyBack) todo = 'WHAT TO DO: check it in PayPal (money went back or was blocked).';
+  else if (statsPro && (t === 'subscr_cancel' || t === 'subscr_eot')) todo = 'Nothing to do. Only their Stats Pro add-on (extra Songstats stats) ' + (t === 'subscr_eot' ? 'has stopped' : 'will stop at the end of the paid month') + '. Their main RRR membership is not affected.';
+  else if (t === 'subscr_cancel') todo = 'Nothing to do. They cancelled: their membership stays active until the paid period ends.';
+  else if (t === 'subscr_eot' || t === 'subscr_failed') {
+    const m = memberId ? findRow_('Members', 'member_id', memberId) : null;
+    todo = m && /^ended/i.test(String(m.status)) ? 'Nothing to do. Their membership ended as planned (they had cancelled).'
+      : 'Nothing to do yet. PayPal didn\'t take the payment, so the member has been emailed to update their card. If it isn\'t paid within 14 days their account locks (nothing is deleted).';
+  } else if (/failed/i.test(st)) todo = 'WHAT TO DO: check it in PayPal (the payment failed).';
+  else todo = 'Nothing to do.' + (statsPro || /stats pro/i.test(allItems) ? ' (Stats Pro: Claude adds their Songstats ID in the 8am brief.)' : '');
   const what = String(items[0] || kind).replace(/^RRR\s+/, '').replace(/ Membership/, ' membership');
-  const subject = bad ? '👉 Action: ⚠️ ' + kind + ' – ' + who + (st ? ' (' + st + ')' : '') : 'RRR ▸ 💰 ' + (amt ? money + ' from ' : '') + who + ' – ' + what;
+  const needsYou = /^WHAT TO DO/.test(todo);
+  const subject = bad ? (needsYou ? '👉 Action: ' : 'RRR ▸ ') + '⚠️ ' + kind + ' – ' + who + (st ? ' (' + st + ')' : '') : 'RRR ▸ 💰 ' + (amt ? money + ' from ' : '') + who + ' – ' + what;
   const addr = [p.address_name, p.address_street, p.address_city, p.address_zip, p.address_country].filter(Boolean).join(', ');
   const needsPosting = !/^subscr_/.test(t) && !bandcamp && (t === 'cart' || (addr && Number(p.mc_shipping || 0) > 0));
   if (!bad && !needsPosting && !SETTINGS.instantInfoEmails) { log_('payment (in 8am brief, no email)', kind + ' ' + money + ' ' + who); return; }
-  const body = (bad ? 'WHAT TO DO: check it in PayPal. The member\'s account may lock if it isn\'t sorted.\n\n' : 'Nothing to do.' + (/stats pro/i.test(items.join(' ')) ? ' (Stats Pro: Claude adds their Songstats ID in the 8am brief.)' : '') + '\n\n') + kind + (amt ? '\nAmount: ' + money + (p.mc_fee ? ' (PayPal fee ' + p.mc_fee + ')' : '') : '') + (p.mc_shipping && Number(p.mc_shipping) ? '\nShipping paid: ' + p.mc_shipping + ' ' + cur : '') +
+  const body = todo + '\n\n' + kind + (amt ? '\nAmount: ' + money + (p.mc_fee ? ' (PayPal fee ' + p.mc_fee + ')' : '') : '') + (p.mc_shipping && Number(p.mc_shipping) ? '\nShipping paid: ' + p.mc_shipping + ' ' + cur : '') +
     '\nFrom: ' + who + (p.payer_email ? ' <' + p.payer_email + '>' : '') + (memberId ? '\nMember ID: ' + memberId : '') +
     (items.length ? '\n\nItems:\n- ' + items.join('\n- ') : '') + (addr ? '\n\nShip to: ' + addr : '') + (p.memo ? '\n\nNote from buyer: ' + p.memo : '') +
     '\n\nStatus: ' + (st || t) + (p.txn_id ? '\nPayPal transaction: ' + p.txn_id : '') + '\n\nPayments sheet: ' + sheetUrl_();

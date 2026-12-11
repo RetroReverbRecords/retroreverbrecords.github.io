@@ -1,7 +1,13 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "source": "https://retroreverbrecords.bandcamp.com",
  "releases": [
+  {
+   "title": "El Cuerpo Me Olvido (Side A)",
+   "artist": "LLUVA",
+   "url": "https://lluva.bandcamp.com/album/el-cuerpo-me-olvido-side-a",
+   "image": "https://f4.bcbits.com/img/a1949431041_16.jpg"
+  },
   {
    "title": "Double single",
    "artist": "retroreverbrecords",
@@ -139,12 +145,6 @@
    "artist": "Prince Alucard",
    "url": "https://princealucard.bandcamp.com/track/crimson-queen",
    "image": "https://f4.bcbits.com/img/a0209317041_16.jpg"
-  },
-  {
-   "title": "Oblio B sides",
-   "artist": "Alex Vecchietti",
-   "url": "https://alexvecchietti.bandcamp.com/album/oblio-b-sides",
-   "image": "https://f4.bcbits.com/img/a3540616133_16.jpg"
   }
  ],
  "merch": [

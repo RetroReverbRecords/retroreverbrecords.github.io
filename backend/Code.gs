@@ -1059,15 +1059,33 @@ function paymentAlert_(p, memberId) {
   for (let i = 1; i <= Number(p.num_cart_items || 0); i++) items.push((p['item_name' + i] || 'item') + (p['quantity' + i] && p['quantity' + i] !== '1' ? ' ×' + p['quantity' + i] : '') + (p['mc_gross_' + i] ? ' (' + p['mc_gross_' + i] + ' ' + cur + ')' : ''));
   const bandcamp = /bandcamp/i.test(String(p.payer_email) + ' ' + String(p.payer_business_name));
   const st = String(p.payment_status || '');
-  let kind = { subscr_signup: 'New membership', subscr_payment: 'Membership payment', subscr_cancel: 'Membership cancelled', subscr_eot: 'Membership ended', subscr_failed: 'Membership payment FAILED' }[t];
+  // Name the product, so an alert never just says "Membership ended": e.g. "Stats Pro add-on ended" or "Artist membership ended"
+  const allItems = items.join(' ') + ' ' + String(p.item_name || '');
+  const statsPro = /stats pro add-on/i.test(allItems);
+  const product = statsPro ? 'Stats Pro add-on' : (/artist/i.test(allItems) ? 'Artist membership' : /fan/i.test(allItems) ? 'Fan membership' : 'Membership');
+  let kind = { subscr_signup: 'New ' + product, subscr_payment: product + ' payment', subscr_cancel: product + ' cancelled', subscr_eot: product + ' ended', subscr_failed: product + ' payment FAILED' }[t];
+  if (kind && product === 'Membership') kind = kind.replace(/^New Membership/, 'New membership');
   if (!kind) kind = bandcamp ? 'Bandcamp sale (your share)' : (t === 'cart' ? 'Shop order' : t === 'web_accept' ? 'Website payment' : t === 'send_money' ? 'Money received' : 'PayPal ' + t);
-  const bad = /refunded|reversed|denied|failed/i.test(st) || /failed|cancel|eot/.test(t);
+  const moneyBack = /refunded|reversed|denied/i.test(st);
+  const bad = moneyBack || /failed/i.test(st) || /failed|cancel|eot/.test(t);
+  // What to do, in plain words, for each case
+  let todo = '';
+  if (moneyBack) todo = 'WHAT TO DO: check it in PayPal (money went back or was blocked).';
+  else if (statsPro && (t === 'subscr_cancel' || t === 'subscr_eot')) todo = 'Nothing to do. Only their Stats Pro add-on (extra Songstats stats) ' + (t === 'subscr_eot' ? 'has stopped' : 'will stop at the end of the paid month') + '. Their main RRR membership is not affected.';
+  else if (t === 'subscr_cancel') todo = 'Nothing to do. They cancelled: their membership stays active until the paid period ends.';
+  else if (t === 'subscr_eot' || t === 'subscr_failed') {
+    const m = memberId ? findRow_('Members', 'member_id', memberId) : null;
+    todo = m && /^ended/i.test(String(m.status)) ? 'Nothing to do. Their membership ended as planned (they had cancelled).'
+      : 'Nothing to do yet. PayPal didn\'t take the payment, so the member has been emailed to update their card. If it isn\'t paid within 14 days their account locks (nothing is deleted).';
+  } else if (/failed/i.test(st)) todo = 'WHAT TO DO: check it in PayPal (the payment failed).';
+  else todo = 'Nothing to do.' + (statsPro || /stats pro/i.test(allItems) ? ' (Stats Pro: Claude adds their Songstats ID in the 8am brief.)' : '');
   const what = String(items[0] || kind).replace(/^RRR\s+/, '').replace(/ Membership/, ' membership');
-  const subject = bad ? '👉 Action: ⚠️ ' + kind + ' – ' + who + (st ? ' (' + st + ')' : '') : 'RRR ▸ 💰 ' + (amt ? money + ' from ' : '') + who + ' – ' + what;
+  const needsYou = /^WHAT TO DO/.test(todo);
+  const subject = bad ? (needsYou ? '👉 Action: ' : 'RRR ▸ ') + '⚠️ ' + kind + ' – ' + who + (st ? ' (' + st + ')' : '') : 'RRR ▸ 💰 ' + (amt ? money + ' from ' : '') + who + ' – ' + what;
   const addr = [p.address_name, p.address_street, p.address_city, p.address_zip, p.address_country].filter(Boolean).join(', ');
   const needsPosting = !/^subscr_/.test(t) && !bandcamp && (t === 'cart' || (addr && Number(p.mc_shipping || 0) > 0));
   if (!bad && !needsPosting && !SETTINGS.instantInfoEmails) { log_('payment (in 8am brief, no email)', kind + ' ' + money + ' ' + who); return; }
-  const body = (bad ? 'WHAT TO DO: check it in PayPal. The member\'s account may lock if it isn\'t sorted.\n\n' : 'Nothing to do.' + (/stats pro/i.test(items.join(' ')) ? ' (Stats Pro: Claude adds their Songstats ID in the 8am brief.)' : '') + '\n\n') + kind + (amt ? '\nAmount: ' + money + (p.mc_fee ? ' (PayPal fee ' + p.mc_fee + ')' : '') : '') + (p.mc_shipping && Number(p.mc_shipping) ? '\nShipping paid: ' + p.mc_shipping + ' ' + cur : '') +
+  const body = todo + '\n\n' + kind + (amt ? '\nAmount: ' + money + (p.mc_fee ? ' (PayPal fee ' + p.mc_fee + ')' : '') : '') + (p.mc_shipping && Number(p.mc_shipping) ? '\nShipping paid: ' + p.mc_shipping + ' ' + cur : '') +
     '\nFrom: ' + who + (p.payer_email ? ' <' + p.payer_email + '>' : '') + (memberId ? '\nMember ID: ' + memberId : '') +
     (items.length ? '\n\nItems:\n- ' + items.join('\n- ') : '') + (addr ? '\n\nShip to: ' + addr : '') + (p.memo ? '\n\nNote from buyer: ' + p.memo : '') +
     '\n\nStatus: ' + (st || t) + (p.txn_id ? '\nPayPal transaction: ' + p.txn_id : '') + '\n\nPayments sheet: ' + sheetUrl_();
@@ -1234,6 +1252,18 @@ function notice_(type, memberId, text, actionText, actionUrl, bookingId) {
   if (type === 'joined' && rows_('Notices').some(n => n.type === 'joined' && n.member_id === memberId)) return;
   append_('Notices', { created: new Date(), type: type, member_id: memberId || '', name: '', text: String(text).slice(0, 200), action_text: actionText || '', action_url: actionUrl || '', public: 'yes', booking_id: bookingId || '' });
   try { discordNotice_(type, memberId, text, actionText, actionUrl); } catch (e) { log_('discord post failed', String(e)); }
+  if (/^(joined|provider|promoter)$/.test(type)) { try { welcomeEmailToEden_(text, actionUrl); } catch (e) { log_('eden welcome email failed', String(e)); } }
+}
+// Owner request (29 Nov 2026): every time someone joins (member, service provider or promoter),
+// email Eden Future so they can reach out, welcome them and mention them on Discord.
+const EDEN_MEMBER_ID = 'RRR-P9K6M';
+function welcomeEmailToEden_(text, actionUrl) {
+  const eden = findRow_('Members', 'member_id', EDEN_MEMBER_ID);
+  if (!eden || !eden.email) return;
+  const link = actionUrl ? (/^https?:/.test(actionUrl) ? actionUrl : SETTINGS.siteUrl + actionUrl) : SETTINGS.siteUrl + 'news.html#notices';
+  MailApp.sendEmail({ to: eden.email, name: 'Retro Reverb Records', subject: '💜 Someone new joined RRR: ' + String(text).slice(0, 80),
+    body: 'Hi Eden,\n\nCole wanted you to know that someone new has just joined:\n\n' + text + '\n\n' + link +
+      '\n\nCould you reach out and make them feel welcome, and give them a mention in Discord?\n\nA big heart and thank you from all of us for everything you do 💜\n\nRetro Reverb Records\nWelcome to the family' });
 }
 // New promoters (RRR Submit curators) and Services providers go on the Notice Board once approved (owner request 17 Oct 2026)
 function announceListings_() {
@@ -2564,7 +2594,7 @@ function startLink_(m, method, bandcampUrl) {
     '<li>Press this button: <a href="' + done + '" style="display:inline-block;background:#FF2FA8;color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:6px 12px;border-radius:6px">Done, I\'ve set it</a></li>' +
     '<li>We link your page, usually within a few hours, and email you <b>"Linked ✓"</b>.</li>' +
     '<li>Then <b>change your password straight away</b> to a new private one. Your page stays linked.</li></ol>' +
-    '<p style="background:#f7f7f9;padding:10px 12px;border-radius:8px;font-size:13px;color:#555"><b>What linking changes:</b> only your RRR releases. Your other releases, collaborators, other labels and your payment settings stay yours and untouched. Bandcamp pays you directly. You can unlink any time. RRR never asks for your real password.</p>')
+    '<p style="background:#f7f7f9;padding:10px 12px;border-radius:8px;font-size:13px;color:#555"><b>What linking changes:</b> only your RRR releases. Your other releases, collaborators, other labels and your payment settings stay yours and untouched. Sales of your RRR releases are paid on to you in full every month. We only use this placeholder to link your page. RRR never asks for your real password.</p>')
     : wrap('<p>Hi ' + (m.name || '') + ',</p><p>Thanks! We\'ll send you a <b>Bandcamp invite</b> from the Retro Reverb Records label within a day. Look for an email from Bandcamp and press <b>accept</b>. That\'s it.</p>' +
       '<p style="background:#f7f7f9;padding:10px 12px;border-radius:8px;font-size:13px;color:#555">With an invite RRR can only add releases to your page. If you\'d like full promotion support and stats later, you can switch to password linking from your dashboard.</p>');
   try { MailApp.sendEmail({ to: m.email, name: 'Retro Reverb Records', subject: method === 'password' ? 'Your placeholder password for linking Bandcamp to RRR' : 'Linking your Bandcamp to RRR: watch for our invite', htmlBody: html }); } catch (e) { log_('link email failed', String(e)); }
@@ -3461,8 +3491,10 @@ function testDiscord() {
   const ok = discordSend_({ content: '👋 Retro Reverb Records is connected. New members and Notice Board news will appear here.' });
   Logger.log(ok ? 'Posted ✓ – check Discord' : 'Not posted – check the DISCORD_WEBHOOK script property');
 }
-function discordSend_(payload) {
-  const hook = PropertiesService.getScriptProperties().getProperty('DISCORD_WEBHOOK');
+function discordSend_(payload, which) {
+  // which = 'news': use the announcements channel if DISCORD_NEWS_WEBHOOK is set (owner request 2 Dec 2026), else #general
+  const props = PropertiesService.getScriptProperties();
+  const hook = (which === 'news' && props.getProperty('DISCORD_NEWS_WEBHOOK')) || props.getProperty('DISCORD_WEBHOOK');
   if (!hook) return false;
   const res = UrlFetchApp.fetch(hook, { method: 'post', contentType: 'application/json', payload: JSON.stringify(Object.assign({ username: 'Retro Reverb Records', allowed_mentions: { parse: [] } }, payload)), muteHttpExceptions: true });
   return res.getResponseCode() < 300;
@@ -3481,5 +3513,5 @@ function discordNotice_(type, memberId, text, actionText, actionUrl) {
     discordSend_({ embeds: [embed] });
     return;
   }
-  discordSend_({ content: String(text).slice(0, 300) + (link ? '\n' + (actionText ? actionText + ': ' : '') + link : '') });
+  discordSend_({ content: String(text).slice(0, 300) + (link ? '\n' + (actionText ? actionText + ': ' : '') + link : '') }, 'news');
 }

@@ -69,6 +69,7 @@ const assert = require('node:assert/strict');
       await track(1).getByRole('button', { name: 'Move up' }).click();
       assert.equal(await trackField(0, 'title').inputValue(), 'Second');
       if (destination !== 'streaming') {
+        await form.locator('[name=bandcamp_option][value=invite]').check();
         await form.locator('[name=upload_by][value=rrr]').check();
         await form.locator('[name=agree]').check();
       }
@@ -98,6 +99,7 @@ const assert = require('node:assert/strict');
       assert.equal(sent[1].isrc, 'GBTEST000001');
       assert.equal(data.get('form'), destination === 'streaming' ? 'streaming-release' : 'bandcamp-release');
       assert.equal(data.has('bandcamp_tags'), destination !== 'streaming');
+      assert.equal(data.get('bandcamp_option'), destination === 'streaming' ? null : 'invite');
       assert.equal(data.has('routenote_account'), destination !== 'bandcamp');
       assert.equal(data.has('also_streaming'), destination === 'both');
       assert.equal(data.has('booking_id'), destination !== 'streaming');

@@ -405,7 +405,7 @@ window.rrrSend = function(url, data, onProblem){
         <ol class="nextsteps">
           ${demo ? '' : '<li><b>Set up your payment</b> with the button above. Your account goes live when it arrives.</li>'}
           <li><a href="${esc(dash)}"><b>Open your member dashboard</b></a>: your belt, points and releases. Save it to your home screen.</li>
-          ${fan ? '<li><a href="cards.html"><b>Start collecting Synth Stars cards</b></a></li>' : '<li><a href="series.html#linking"><b>Link your Bandcamp to RRR</b></a>: needed for Bandcamp releases, and it gets you free Bandcamp VIP.</li><li><a href="book.html"><b>Book your first release</b></a></li>'}
+          ${fan ? '<li><a href="cards.html"><b>Start collecting Synth Stars cards</b></a></li>' : '<li><a href="series.html#linking"><b>Link your Bandcamp to RRR</b></a>: recommended for Bandcamp releases. Linked artists get free RRR VIP, plus Bandcamp Pro with password linking.</li><li><a href="book.html"><b>Book your first release</b></a></li>'}
         </ol>
         <div class="ctas-left"><a class="btn primary" href="${esc(dash)}">Open my dashboard</a></div>`;
       const fields = $('#signup-fields'); fields.hidden = true;

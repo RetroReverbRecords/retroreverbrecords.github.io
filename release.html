@@ -33,6 +33,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css?v=20261125f">
+<style>
+  #prices .release-pricing-intro { margin: 0 0 16px; }
+  #prices .release-pricing-intro:last-child { margin: 16px 0 0; }
+  #prices .release-price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  #prices .release-price-card { display: flex; flex-direction: column; min-width: 0; }
+  #prices .release-price-card--stats { border-color: currentColor; }
+  #prices .release-price { color: inherit; margin: 0; }
+  #prices .release-price strong { font-size: 1.8rem; }
+  #prices .release-price-action { margin-top: auto; padding-top: 8px; }
+  @media (max-width: 850px) { #prices .release-price-grid { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -131,33 +142,46 @@
   <section class="side" id="prices">
     <div class="wrap">
       <div class="side-head"><span class="tag">4</span><h2>What it costs</h2></div>
-      <div class="grid2" id="payg">
-        <div class="panel box">
-          <p class="label">Releasing regularly · best value</p>
-          <h3>Membership</h3>
-          <ul>
-            <li><b>Artist membership:</b> <span data-price="artist">€2.00</span> a month, cancel any time.</li>
-            <li><b>Releases included:</b> unlimited streaming releases, plus 1 Bandcamp label release a month (extra Bandcamp releases: single <span data-price="single">€2.00</span>, EP <span data-price="ep">€2.50</span>, album <span data-price="album">€3.00</span>). Your membership must be active on the release day.</li>
-            <li>Everything in pay as you go for each release, <b>plus</b> 2 free social posts every month, member prices on extras, points, belts and rewards, your Synth Stars card, your dashboard with sales and stats, RRR Series selection and community support for every release.</li>
-            <li><b>Stats Pro:</b> +<span data-price="statsPro">€1.00</span> a month. Your Spotify streams, playlists, YouTube, TikTok and radio plays, updated every day on your dashboard with a weekly report. Powered by Songstats, where the same kind of data costs from €11.99 a month on its own (€19.99 with radio).</li>
-          </ul>
-          <p><a class="btn primary" href="index.html#join">Join as an artist</a></p>
-        </div>
-        <div class="panel box">
-          <p class="label">Just one release · no subscription</p>
+      <p class="release-pricing-intro"><strong>Keep 100% of your royalties, whichever option you choose.</strong></p>
+      <div class="release-price-grid" id="payg">
+        <article class="panel box release-price-card">
+          <p class="label">Just one release</p>
           <h3>Pay as you go</h3>
+          <p class="release-price"><strong><span data-price="paygSingle">€4.50</span></strong> per single</p>
+          <p class="small">EP <span data-price="paygEp">€5.50</span> · Album <span data-price="paygAlbum">€6.50</span> · No subscription</p>
           <ul>
-            <li><b>Per release</b> (Bandcamp, streaming or both): single <span data-price="paygSingle">€4.50</span>, EP <span data-price="paygEp">€5.50</span>, album <span data-price="paygAlbum">€6.50</span>.</li>
-            <li>Released under the <b>Retro Reverb Records</b> label, listed on the RRR Bandcamp page and in the RRR catalogue.</li>
-            <li><b>Spotify editorial pitch</b> available on request (add RRR as a team member in Spotify for Artists).</li>
-            <li><b>1 release post</b> on the RRR socials, made by the label.</li>
-            <li>Announced on the RRR Notice Board and Discord.</li>
-            <li>Considered for The Bandcamp Hour.</li>
+            <li>One fee covers Bandcamp, streaming or both. Your release goes out under Retro Reverb Records and is listed in the RRR catalogue.</li>
+            <li>One release post on the RRR socials, plus an announcement on the Notice Board and Discord.</li>
+            <li>Spotify editorial pitching on request if you add RRR to your Spotify for Artists team. Your track can also be considered for The Bandcamp Hour.</li>
           </ul>
-          <p><a class="btn ghost" href="book.html#bandcamp">Book a release</a></p>
-        </div>
+          <p class="release-price-action"><a class="btn ghost" href="book.html#bandcamp">Book a one-off release</a></p>
+        </article>
+        <article class="panel box release-price-card">
+          <p class="label">Release regularly</p>
+          <h3>Artist membership</h3>
+          <p class="release-price"><strong><span data-price="artist">€2.00</span></strong> per month</p>
+          <p class="small">Extra Bandcamp releases: single <span data-price="single">€2.00</span>, EP <span data-price="ep">€2.50</span>, album <span data-price="album">€3.00</span>.</p>
+          <ul>
+            <li>Unlimited streaming releases and one Bandcamp label release a month under the current terms. Your membership must be active on release day.</li>
+            <li>Everything in pay as you go for each release, plus two free social posts each month.</li>
+            <li>Member prices on extras, points, belts, rewards, your Synth Stars card, a sales dashboard, RRR Series selection and community support.</li>
+          </ul>
+          <p class="release-price-action"><a class="btn ghost" href="index.html#join">Join as an artist</a></p>
+        </article>
+        <article class="panel box release-price-card release-price-card--stats">
+          <p class="label">Release and track your reach</p>
+          <h3>Artist membership + Stats Pro</h3>
+          <p class="release-price"><strong><span id="release-stats-total">€3.00</span></strong> per month</p>
+          <p class="small">Artist membership + <span data-price="statsPro">€1.00</span>/month for Stats Pro. Extra Bandcamp releases: single <span data-price="single">€2.00</span>, EP <span data-price="ep">€2.50</span>, album <span data-price="album">€3.00</span>.</p>
+          <ul>
+            <li>All the same release and promotion benefits as Artist membership.</li>
+            <li>Songstats updates on your dashboard for Spotify, playlists, YouTube, TikTok and radio, plus a weekly report.</li>
+            <li>Choose <strong>Add Stats Pro</strong> when you sign up. You can cancel the add-on without cancelling your membership.</li>
+          </ul>
+          <p class="release-price-action"><a class="btn primary" href="index.html#join">Join and add Stats Pro</a></p>
+        </article>
       </div>
-      <p class="small" style="margin-top:14px">Paid by PayPal (cards accepted). Same release terms for both: see the <a href="terms.html">terms</a> and <a href="release-policy.html">release policy</a>.</p>
+      <p class="small release-pricing-intro">Artist membership can be cancelled any time. Pay by PayPal (cards accepted). See the <a href="terms.html">terms</a> and <a href="release-policy.html">release policy</a>.</p>
     </div>
   </section>
 
@@ -211,6 +235,14 @@
   </div>
 </footer>
 <script src="assets/config.js?v=20261129a"></script>
+<script>
+  (() => {
+    const prices = window.RRR_CONFIG && window.RRR_CONFIG.prices;
+    const total = document.getElementById('release-stats-total');
+    if (!total || !prices || !Number.isFinite(prices.artist) || !Number.isFinite(prices.statsPro)) return;
+    total.textContent = '€' + (prices.artist + prices.statsPro).toFixed(2);
+  })();
+</script>
 <script src="assets/releases.js?v=20261129b"></script>
 <script src="assets/levels.js?v=20261012a"></script>
 <script src="assets/site.js?v=20261116a"></script>

@@ -25,8 +25,8 @@ DESC = {
  'submit': 'RRR Submit: send your synthwave track to radio shows, playlists and blogs. €1.50 per curator, a real listen and written feedback within 14 days.',
  'terms': 'Retro Reverb Records membership terms: prices, what is included, your rights, and how to cancel.',
  'together': 'Stronger Together: how Retro Reverb Records artists and fans support each other on Bandcamp, YouTube, Discord and live shows.',
- 'news': 'What\'s on at Retro Reverb Records: open calls like the free Halloween compilation, new releases, premieres and community news.',
- 'giveaway': 'Win 6 months of free Retro Reverb Records membership. Free to enter, winner spun live on The Bandcamp Hour on Sunday 25 October 2026.',
+ 'news': 'What\'s on at Retro Reverb Records: open calls for synthwave compilations, new releases, Bandcamp Hour radio specials and community news.',
+ 'giveaway': 'The Retro Reverb Records launch giveaway has ended: 6 months of free membership, spun live on The Bandcamp Hour. Follow RRR for the next one.',
  'release': 'Release your synthwave, darksynth or retrowave on Bandcamp and Spotify with Retro Reverb Records. From €2 a month, keep 100% of your royalties, non-exclusive, with community promotion.',
  'guides': 'Free guides for synthwave artists from Retro Reverb Records: releasing on Bandcamp and Spotify, getting on radio and playlists, and growing your audience.',
  'guide-release-synthwave': 'How to release your synthwave music on Bandcamp and Spotify: files, artwork, release dates, Bandcamp pre-orders, distribution, Spotify pitching and promotion.',
@@ -34,6 +34,7 @@ DESC = {
  'promote': 'Promote your synthwave music with Retro Reverb Records: free social posts, the RRR YouTube channel, The Bandcamp Hour radio show and a network of curators.',
  'community': 'Join the Retro Reverb Records synthwave community: artists and fans supporting each other, with points, belts, Synth Stars cards, a weekly radio show and Discord.',
  'contact': 'Contact Retro Reverb Records, or request a refund: what can and can\'t be refunded, and a simple form.',
+ 'tour': 'A 76-second tour of Retro Reverb Records: how the synthwave artist community works, what membership includes and how releasing on Bandcamp with us works.',
  'withdraw': 'Withdraw from your Retro Reverb Records contract within 14 days for a full refund, using this simple form.',
 }
 NOINDEX = {'member', 'body', 'hq', 'mod', 'linked', 'curator'}

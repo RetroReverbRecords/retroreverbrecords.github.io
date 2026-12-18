@@ -1,7 +1,13 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "source": "https://retroreverbrecords.bandcamp.com",
  "releases": [
+  {
+   "title": "Retro Feelings",
+   "artist": "Cyber Monday",
+   "url": "https://cybermondaymusic.bandcamp.com/album/retro-feelings-2",
+   "image": "https://f4.bcbits.com/img/a0934225337_16.jpg"
+  },
   {
    "title": "El Cuerpo Me Olvido (Side A)",
    "artist": "LLUVA",
@@ -139,12 +145,6 @@
    "artist": "THEBANDCAMPHOUR",
    "url": "https://thebandcamphour.bandcamp.com/album/the-bandcamp-hour-2026",
    "image": "https://f4.bcbits.com/img/a1816706909_16.jpg"
-  },
-  {
-   "title": "Crimson Queen",
-   "artist": "Prince Alucard",
-   "url": "https://princealucard.bandcamp.com/track/crimson-queen",
-   "image": "https://f4.bcbits.com/img/a0209317041_16.jpg"
   }
  ],
  "merch": [

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "source": "https://retroreverbrecords.bandcamp.com",
  "releases": [
   {
@@ -7,6 +7,12 @@
    "artist": "GEORGE ERGEMLIDZE",
    "url": "https://retroreverbrecords.bandcamp.com/album/exhale",
    "image": "https://f4.bcbits.com/img/a2140639578_16.jpg"
+  },
+  {
+   "title": "Retro Reverb Revelations Vol 3",
+   "artist": "retroreverbrecords",
+   "url": "https://retroreverbrecords.bandcamp.com/album/retro-reverb-revelations-vol-3",
+   "image": "https://f4.bcbits.com/img/a2232232733_16.jpg"
   },
   {
    "title": "Retro Feelings",
@@ -139,12 +145,6 @@
    "artist": "𝙀𝙙𝙚𝙣 𝙁𝙪𝙩𝙪𝙧𝙚",
    "url": "https://edenfuture.bandcamp.com/album/mecha-fighter",
    "image": "https://f4.bcbits.com/img/a1348464699_16.jpg"
-  },
-  {
-   "title": "Paragon",
-   "artist": "kalwhite",
-   "url": "https://kalwhite.bandcamp.com/album/paragon",
-   "image": "https://f4.bcbits.com/img/a2344478823_16.jpg"
   }
  ],
  "merch": [

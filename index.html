@@ -87,6 +87,14 @@
   </div>
   <script>(function(){var r=document.getElementById('bf-ribbon');if(!r)return;var end=new Date(r.getAttribute('data-ends')).getTime(),c=document.getElementById('bf-count');function t(){var ms=end-Date.now();if(ms<=0){r.hidden=true;return false}r.hidden=false;var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);c.textContent='ends in '+(d?d+' days':h+'h '+m+'m');return true}if(t())setInterval(t,30000)})();</script>
 
+  <!-- HOLIDAY 2026 message: shows until Wed 6 Jan 23:59 Italy time, then hides itself. Delete after 7 Jan. -->
+  <div class="bf-ribbon" id="holiday-note" data-ends="2027-01-06T23:59:59+01:00" hidden>
+    <div class="wrap" style="max-width:760px;text-align:center">
+      <p class="bf-offer"><b>🎄 Happy holidays from everyone at Retro Reverb Records!</b><br>Thank you for being part of our community. We hope you enjoy your time off with your friends and loved ones. We look forward to hearing and supporting your music in 2027. Season's greetings 💜</p>
+    </div>
+  </div>
+  <script>(function(){var n=document.getElementById('holiday-note');if(n)n.hidden=Date.now()>new Date(n.getAttribute('data-ends')).getTime()})();</script>
+
   <div class="hero">
     <div class="horizon" aria-hidden="true"></div>
     <div class="floor" aria-hidden="true"></div>

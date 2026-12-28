@@ -30,6 +30,7 @@ DESC = {
  'release': 'Release your synthwave, darksynth or retrowave on Bandcamp and Spotify with Retro Reverb Records. From €2 a month, keep 100% of your royalties, non-exclusive, with community promotion.',
  'guides': 'Free guides for synthwave artists from Retro Reverb Records: releasing on Bandcamp and Spotify, getting on radio and playlists, and growing your audience.',
  'guide-release-synthwave': 'How to release your synthwave music on Bandcamp and Spotify: files, artwork, release dates, Bandcamp pre-orders, distribution, Spotify pitching and promotion.',
+ 'guide-release-plan': 'How to plan a year of synthwave releases: a simple 12-month release calendar, how often to release, picking dates, lead times, seasonal ideas and what it costs.',
  'guide-radio-playlists': 'How to get your synthwave track on radio and playlists: getting ready, picking the right curators, writing a pitch, avoiding paid-placement scams and following up.',
  'promote': 'Promote your synthwave music with Retro Reverb Records: free social posts, the RRR YouTube channel, The Bandcamp Hour radio show and a network of curators.',
  'community': 'Join the Retro Reverb Records synthwave community: artists and fans supporting each other, with points, belts, Synth Stars cards, a weekly radio show and Discord.',

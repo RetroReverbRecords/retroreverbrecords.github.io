@@ -113,3 +113,20 @@ header nav .auth a{margin-left:0;white-space:nowrap}
 }
 @media (max-width:460px){.h-tasks .g{grid-template-columns:1fr}}
 @media print{.fmenu,.tabbar{display:none!important}}
+
+/* narrower windows and longer translated words: tighten, then wrap rather than run off the edge */
+@media (min-width:821px){header nav{flex-wrap:wrap;row-gap:4px;min-width:0}}
+@media (min-width:821px) and (max-width:1120px){
+  header .wrap{gap:14px}
+  header .brand img{height:32px;width:auto}
+  header nav a:not(.btn){font-size:16px;padding:9px 9px}
+  .btn.small-btn{font-size:15px;padding:10px 14px}
+}
+.tabbar a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:820px){
+  header .brand{flex:none}
+  header nav{flex:0 1 auto;min-width:0}
+  header nav .auth{min-width:0}
+  header nav .auth a:not(.primary),header nav>a[href^="member.html"]{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  header nav .btn.primary{flex:none}
+}

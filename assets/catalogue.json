@@ -1,10 +1,40 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "source": "https://retroreverbrecords.bandcamp.com",
  "releases": [
   {
+   "title": "Digitized",
+   "artist": "retroreverbrecords",
+   "url": "https://retroreverbrecords.bandcamp.com/album/digitized-3",
+   "image": "https://f4.bcbits.com/img/a2953732070_16.jpg"
+  },
+  {
+   "title": "Inhale",
+   "artist": "retroreverbrecords",
+   "url": "https://retroreverbrecords.bandcamp.com/album/inhale",
+   "image": "https://f4.bcbits.com/img/a3020107222_16.jpg"
+  },
+  {
+   "title": "Echoes Of The Dreamers",
+   "artist": "retroreverbrecords",
+   "url": "https://retroreverbrecords.bandcamp.com/album/echoes-of-the-dreamers",
+   "image": "https://f4.bcbits.com/img/a2591528458_16.jpg"
+  },
+  {
+   "title": "Nikos (Featuring The Polar Monk)",
+   "artist": "retroreverbrecords",
+   "url": "https://retroreverbrecords.bandcamp.com/album/nikos-featuring-the-polar-monk",
+   "image": "https://f4.bcbits.com/img/a3581949429_16.jpg"
+  },
+  {
+   "title": "Stolen Skies",
+   "artist": "retroreverbrecords",
+   "url": "https://retroreverbrecords.bandcamp.com/album/stolen-skies",
+   "image": "https://f4.bcbits.com/img/a3708442947_16.jpg"
+  },
+  {
    "title": "Exhale",
-   "artist": "GEORGE ERGEMLIDZE",
+   "artist": "retroreverbrecords",
    "url": "https://retroreverbrecords.bandcamp.com/album/exhale",
    "image": "https://f4.bcbits.com/img/a2140639578_16.jpg"
   },
@@ -115,36 +145,6 @@
    "artist": "LLUVA",
    "url": "https://lluva.bandcamp.com/album/nada-soy-sin-ti",
    "image": "https://f4.bcbits.com/img/a2123115928_16.jpg"
-  },
-  {
-   "title": "All I'll Ever need (Ft Kosmic kiss)",
-   "artist": "LLUVA",
-   "url": "https://lluva.bandcamp.com/album/all-ill-ever-need-ft-kosmic-kiss",
-   "image": "https://f4.bcbits.com/img/a1564394148_16.jpg"
-  },
-  {
-   "title": "This Conversation",
-   "artist": "Tin Gun",
-   "url": "https://tingun.bandcamp.com/album/this-conversation",
-   "image": "https://f4.bcbits.com/img/a4031983891_16.jpg"
-  },
-  {
-   "title": "Horizon",
-   "artist": "Vihana",
-   "url": "https://vihanamakesmusic.bandcamp.com/album/horizon",
-   "image": "https://f4.bcbits.com/img/a3951260415_16.jpg"
-  },
-  {
-   "title": "Soul Stealer",
-   "artist": "Prince Alucard",
-   "url": "https://princealucard.bandcamp.com/album/soul-stealer",
-   "image": "https://f4.bcbits.com/img/a1192286964_16.jpg"
-  },
-  {
-   "title": "Mecha Fighter",
-   "artist": "𝙀𝙙𝙚𝙣 𝙁𝙪𝙩𝙪𝙧𝙚",
-   "url": "https://edenfuture.bandcamp.com/album/mecha-fighter",
-   "image": "https://f4.bcbits.com/img/a1348464699_16.jpg"
   }
  ],
  "merch": [

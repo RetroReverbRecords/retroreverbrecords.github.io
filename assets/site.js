@@ -293,6 +293,7 @@ window.rrrSend = function(url, data, onProblem){
   /* ---------- reading and accessibility options (saved on this device only) ---------- */
   (function(){
     const root = document.documentElement, btn = $('#a11y-btn'), panel = $('#a11y-panel');
+    document.querySelectorAll('[data-year-now]').forEach(x => { x.textContent = new Date().getFullYear(); });
     const mainEl = document.querySelector('main'); if (mainEl && !document.getElementById('content')) mainEl.id = mainEl.id || 'content';
     const skip = $('.skip'); if (skip && mainEl) skip.href = '#' + mainEl.id;
     const load = () => { try { return JSON.parse(localStorage.getItem('rrr-a11y') || '{}'); } catch (e) { return {}; } };
